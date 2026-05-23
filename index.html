@@ -1,0 +1,114 @@
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: auto; padding: 20px;">
+    <header style="border-bottom: 3px solid #007BA6; padding-bottom: 10px; margin-bottom: 30px; background-color: #007ba6; padding: 20px; border-radius: 8px;">
+        <h1 style="color: #ffffff; margin: 0; font-size: 24pt;">Week 4 Challenge: Crisis Comms Simulator</h1>
+        <p style="color: #e0f2f1; margin-top: 5px; font-weight: bold;">Advanced Mastery &amp; Interactive Strategy Game (30+ Minutes)</p>
+    </header>
+
+    <section style="margin-bottom: 40px;">
+        <h2 style="color: #007ba6;">1. The Challenge Brief</h2>
+        <p>In our lesson, we learned that every message you send at work leaves a footprint on your professional brand. This game tests your mastery of <strong style="color: #c62828;">Communication Methods</strong> and <strong style="color: #c62828;">Digital Tone</strong> under intense corporate pressure.</p>
+        <p><strong>Your Role:</strong> You are the Director of Communications at <em>VoltDrive</em>, a major smart electric car company. A crisis has just hit, and your decisions will determine whether the company survives or collapses.</p>
+    </section>
+
+    <section style="background-color: #1e293b; color: #f8fafc; padding: 25px; border-radius: 12px; border: 3px solid #38bdf8; margin-bottom: 40px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+        <h3 style="color: #38bdf8; margin-top: 0; font-size: 1.4em; border-bottom: 1px solid #334155; padding-bottom: 10px;">🎮 Live Workspace Dashboard</h3>
+        
+        <div style="display: flex; justify-content: space-around; background-color: #0f172a; padding: 12px; border-radius: 6px; margin-bottom: 20px; text-align: center; font-weight: bold; border: 1px solid #334155;">
+            <div>Reputation Score: <span id="repScore" style="color: #4ade80;">100</span>%</div>
+            <div>Team Morale: <span id="moraleScore" style="color: #4ade80;">100</span>%</div>
+        </div>
+
+        <div id="gameScenarioBox" style="background-color: #334155; padding: 20px; border-radius: 8px; min-height: 120px; margin-bottom: 20px; border-left: 5px solid #38bdf8;">
+            <p style="margin-top: 0; font-weight: bold; font-size: 1.1em; color: #f1f5f9;">ALERT: EXPLOIT DETECTED</p>
+            <p style="margin-bottom: 0;">An unknown hacker group has taken control of VoltDrive's remote charging servers. Cars are currently unable to charge, and customers are starting to panic on social media. Your Chief Executive needs you to alert the technical engineering team immediately.</p>
+        </div>
+
+        <div id="gameOptionsBox" style="display: flex; flex-direction: column; gap: 10px;">
+            <button onclick="playTurn(1, 'chat_meme')" style="background-color: #0284c7; color: white; border: none; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background 0.2s;">⚡ Option 1: Ping the main team chat channel with a generic alert and an 'Oh no!' panic emoji.</button>
+            <button onclick="playTurn(1, 'video_formal')" style="background-color: #0284c7; color: white; border: none; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background 0.2s;">⚡ Option 2: Initiate an urgent, high-priority Audio/Video bridge call directly with the Lead Engineers, maintaining a calm, data-focused tone.</button>
+            <button onclick="playTurn(1, 'email_long')" style="background-color: #0284c7; color: white; border: none; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background 0.2s;">⚡ Option 3: Draft a long, formal corporate email to all global staff members detailing the engineering background of the bug.</button>
+        </div>
+    </section>
+
+    <script>
+        let rep = 100;
+        let morale = 100;
+
+        function updateStatus() {
+            document.getElementById('repScore').innerText = rep;
+            document.getElementById('moraleScore').innerText = morale;
+            
+            // Colour coding statuses dynamically
+            document.getElementById('repScore').style.color = rep >= 70 ? '#4ade80' : (rep >= 40 ? '#fbbf24' : '#f87171');
+            document.getElementById('moraleScore').style.color = morale >= 70 ? '#4ade80' : (morale >= 40 ? '#fbbf24' : '#f87171');
+        }
+
+        function playTurn(stage, choice) {
+            let sBox = document.getElementById('gameScenarioBox');
+            let oBox = document.getElementById('gameOptionsBox');
+
+            if (stage === 1) {
+                if (choice === 'chat_meme') {
+                    rep -= 15; morale -= 20; updateStatus();
+                    sBox.innerHTML = "<p style='color: #f87171; font-weight: bold; margin-top:0;'>CRISIS ESCALATED: POOR CHANNELS</p><p>The chat alert panicked non-technical staff members, and your casual emoji tone made engineers feel like you weren't treating their stressful system failure seriously. Morale drops! Now, news reporters have caught wind of the story and are blowing up your phone demanding an official response.</p>";
+                } else if (choice === 'video_formal') {
+                    rep += 5; morale += 10; updateStatus();
+                    sBox.innerHTML = "<p style='color: #4ade80; font-weight: bold; margin-top:0;'>STABILIZATION: EXCELLENT COMMAND</p><p>The video bridge allowed the engineers to instantly assign tasks and align patterns without text miscommunications. The team feels supported and organized! However, the external crisis grows: mainstream media reporters are now demanding a live public press statement about the safety of the cars.</p>";
+                } else if (choice === 'email_long') {
+                    rep -= 10; morale -= 5; updateStatus();
+                    sBox.innerHTML = "<p style='color: #fbbf24; font-weight: bold; margin-top:0;'>DELAY: INEFFECTIVE ASYNCHRONOUS COMMS</p><p>While your tone was formal, sending a massive email took too long to draft, and engineers didn't see it immediately because they don't look at inboxes during emergencies. Time was lost. Media outlets have now broken the news themselves, calling the company 'clueless'.</p>";
+                }
+
+                // Stage 2 Setup
+                oBox.innerHTML = `
+                    <button onclick="playTurn(2, 'press_silent')" style="background-color: #0284c7; color: white; border: none; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-weight: 500;">➡️ Option A: Refuse to comment or reply to the media until the engineers completely fix the hack.</button>
+                    <button onclick="playTurn(2, 'press_formal')" style="background-color: #0284c7; color: white; border: none; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-weight: 500;">➡️ Option B: Issue a transparent, formal written corporate statement acknowledging the issue and outlining your active steps to resolve it.</button>
+                    <button onclick="playTurn(2, 'press_tweet')" style="background-color: #0284c7; color: white; border: none; padding: 12px; text-align: left; border-radius: 6px; cursor: pointer; font-weight: 500;">➡️ Option C: Send a quick, casual social media post telling users: "Don't sweat it guys! Our team is on it! 👍🔧 #VoltDrive #Oops"</button>
+                `;
+            } else if (stage === 2) {
+                if (choice === 'press_silent') {
+                    rep -= 30; updateStatus();
+                    sBox.innerHTML = "<p style='color: #f87171; font-weight: bold; margin-top:0;'>CRITICAL HIT: REPUTATION SHATTERED</p><p>Total silence caused public panic to soar. Customers assume you have lost control of their vehicles completely, and stock prices plunge. Even when engineers fix the system patch later, consumers no longer trust your digital safety profile.</p>";
+                } else if (choice === 'press_formal') {
+                    rep += 20; morale += 10; updateStatus();
+                    sBox.innerHTML = "<p style='color: #4ade80; font-weight: bold; margin-top:0;'>VICTORY: PROFESSIONAL TRIUMPH</p><p>Your professional corporate communications response reassured the public, bought your technical team the quiet time they needed to patch the bug, and protected the company's integrity. You controlled the narrative masterfully!</p>";
+                } else if (choice === 'press_tweet') {
+                    rep -= 40; morale -= 10; updateStatus();
+                    sBox.innerHTML = "<p style='color: #f87171; font-weight: bold; margin-top:0;'>GAME OVER: DIGITAL REP DISASTER</p><p>Treating a major safety breach with a casual social media tone backfired spectacularly. The media branded your communication as reckless, and the Board of Directors fired you for showing zero professional judgment. Emojis can destroy a corporate career!</p>";
+                }
+
+                // Final Evaluation Screen based on stats
+                oBox.innerHTML = `<div style='text-align: center; padding: 15px; background: #0f172a; border-radius: 6px; border: 1px solid #334155;'>
+                    <h4 style='margin-top: 0; color: #38bdf8;'>Simulation Concluded</h4>
+                    <p style='margin-bottom: 15px;'>Your Final Balances — <strong>Reputation: ${rep}% | Morale: ${morale}%</strong></p>
+                    <button onclick="window.location.reload();" style="background-color: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">Restart Simulation</button>
+                </div>`;
+            }
+        }
+    </script>
+
+    <section style="margin-bottom: 40px;">
+        <h2 style="color: #007ba6;">2. Strategic De-brief</h2>
+        <p style="color: #00796b;">Instruction: Once you have run the simulation multiple times to find the best pathway, tap the toggles below to unpack the hidden strategic concepts.</p>
+        
+        <div style="margin-bottom: 10px;">
+            <details style="background: #fff; border: 1px solid #007BA6; border-radius: 4px; padding: 10px; cursor: pointer;">
+                <summary style="font-weight: bold; color: #007ba6;">Why did Option 2 in Stage 1 maintain high team morale?</summary>
+                <p style="padding-top: 10px; border-top: 1px solid #eee;">Because an <strong>urgent live bridge call (synchronous)</strong> matches the severity of a system-wide engineering crisis. More importantly, maintaining a <strong>calm, structured corporate tone</strong> stops anxiety spreading through your workforce, allowing them to collaborate logically under immense pressure.</p>
+            </details>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <details style="background: #fff; border: 1px solid #007BA6; border-radius: 4px; padding: 10px; cursor: pointer;">
+                <summary style="font-weight: bold; color: #007ba6;">Why was Option C in Stage 2 an outright disaster for your reputation score?</summary>
+                <p style="padding-top: 10px; border-top: 1px solid #eee;">Using <strong>informal communication features</strong> (like hashtags, emojis, and slang) when addressing public safety concerns is a huge error in judgment. It suggests to customers and shareholders that the organization does not care about data ethics, destroying their trust and your digital authority instantly.</p>
+            </details>
+        </div>
+    </section>
+
+    <section style="background-color: #e0f2f1; padding: 25px; border-radius: 8px; border: 2px solid #00796B;">
+        <h2 style="color: #007ba6; margin-top: 0;">The Peer Challenge</h2>
+        <p style="color: #00796b; font-weight: bold;">Instruction: Read the final question below and argue your stance with a classmate.</p>
+        <p>"If an employee uses emojis in a private workplace chat app to talk about a boss, but their words are accidentally leaked to the public, whose digital reputation is damaged more—the individual employee's identity, or the master corporate brand?"</p>
+    </section>
+</div>
